@@ -1,4 +1,20 @@
-# Vote Rappel 🗳️
+# Votes SkySword 🗳️ (version sans installation d'APK)
+
+Page web + appli gratuite **ntfy** (Play Store) : à utiliser si ton téléphone bloque l'installation d'APK.
+
+1. **Activer la page (une fois)** : sur GitHub → *Settings* → *Pages* → *Build and deployment* :
+   Source **Deploy from a branch**, branche **`ccr-276e238e-bpzx7n`**, dossier **`/docs`** → **Save**.
+   Après 1 à 2 min la page est sur **https://scottpaul62.github.io/scottpaul62/**.
+2. Ouvre cette page dans Chrome sur ton téléphone (ajoute-la à l'écran d'accueil : ⋮ → *Ajouter à l'écran d'accueil*).
+3. Suis le bloc « Activer les alertes » : installe ntfy, abonne-toi au canal affiché, envoie la notif de test.
+4. Touche **VOTER** : pseudo copié, site ouvert, alerte programmée pour l'heure où tu peux revoter.
+   Quand la notification arrive, touche-la : le minuteur repart et le site s'ouvre directement.
+
+Code source de la page : `web/` (Vite + TypeScript), version compilée : `docs/`.
+
+---
+
+# Vote Rappel 🗳️ (appli Android, APK)
 
 Petite app Android qui t'alerte **dès que tu peux revoter** sur les 2 sites de vote du serveur Minecraft, pour ne jamais rater un vote.
 

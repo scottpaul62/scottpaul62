@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Vote starts the cooldown and schedules an alert",
+    "sanity": true,
+    "viewport": "mobile",
+    "covers": [
+      "vote button",
+      "cooldown countdown",
+      "alert scheduling",
+      "persistence after reload"
+    ],
+    "description": "Verifies tapping VOTER on Site N°1 starts a countdown and shows the scheduled alert time.",
+    "steps": [
+      "Tap the VOTER button in the Site N°1 card",
+      "Return to the page",
+      "Refresh the page"
+    ],
+    "expected": "The Site N°1 card shows a countdown close to 01:31:00 instead of 'PRÊT À VOTER', still after the refresh."
+  },
+  {
+    "name": "Sync a site with the server timer",
+    "viewport": "mobile",
+    "covers": [
+      "timer synchronisation",
+      "duration parsing"
+    ],
+    "description": "Verifies entering a timer from the server page sets the countdown.",
+    "steps": [
+      "Tap 'Synchro' in the Site N°2 card",
+      "Type 00:38:38 in the field",
+      "Tap 'Valider'"
+    ],
+    "expected": "The Site N°2 card shows a countdown close to 00:39:38."
+  },
+  {
+    "name": "Reject an invalid sync value and reset a site",
+    "viewport": "desktop",
+    "covers": [
+      "invalid input guardrail",
+      "reset after failed vote"
+    ],
+    "description": "Verifies an invalid timer is refused and 'Raté' puts the site back to ready.",
+    "setup": [
+      "Tap 'Synchro' in the Site N°1 card, type 00:10:00 and tap 'Valider'"
+    ],
+    "steps": [
+      "Tap 'Synchro' in the Site N°1 card",
+      "Type abc and tap 'Valider'",
+      "Tap 'Raté' in the Site N°1 card"
+    ],
+    "expected": "A message 'Format invalide' appears after the invalid value, and after tapping 'Raté' the Site N°1 card shows 'PRÊT À VOTER'."
+  },
+  {
+    "name": "Edit the vote link and cooldown",
+    "viewport": "desktop",
+    "covers": [
+      "site settings edit",
+      "persistence after reload"
+    ],
+    "description": "Verifies the vote link and cooldown of a site can be changed and are kept.",
+    "steps": [
+      "Tap 'Lien' in the Site N°1 card",
+      "Replace the link with https://example.com/vote and set the delay to 120",
+      "Tap 'Enregistrer'",
+      "Refresh the page"
+    ],
+    "expected": "The Site N°1 card title shows '2H' and its host line shows example.com after the refresh."
+  }
+]
