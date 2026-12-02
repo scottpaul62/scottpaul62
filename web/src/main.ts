@@ -13,8 +13,9 @@ type Msg = { time: number; tags?: string[]; event: string };
 // Pour chaque site : heure (s) de la prochaine alerte programmée, ou 0 si le vote est dispo.
 const next: Record<string, number> = {};
 let loaded = false;
-let lastCheck = 0;
 let failed = false;
+let botRun = 0; // dernier passage réussi du robot (ms)
+const RUNS = 'https://api.github.com/repos/scottpaul62/scottpaul62/actions/workflows/vote-bot.yml/runs?status=success&per_page=1';
 
 const $ = (sel: string) => document.querySelector(sel) as HTMLElement;
 
@@ -45,7 +46,6 @@ async function refresh(): Promise<void> {
         }
         loaded = true;
         failed = false;
-        lastCheck = Date.now();
     } catch {
         failed = true;
     }
@@ -71,12 +71,30 @@ function render(): void {
         return `<article class="card site"><h2>${s.name}</h2>
             <div class="count ${cls}">${status}</div><p class="host">${info}</p></article>`;
     }).join('');
-    const ago = lastCheck ? Math.round((Date.now() - lastCheck) / 1000) : 0;
     $('#note').textContent = failed
         ? '⚠ Impossible de lire l’état pour le moment. Les alertes, elles, continuent.'
-        : loaded
-            ? `Minuteurs lus sur skysword.fr par le robot (toutes les ~5 min). Vérifié il y a ${ago} s.`
-            : 'Chargement…';
+        : !loaded
+            ? 'Chargement…'
+            : (botRun ? `Dernière vérification sur skysword.fr : ${ago(botRun)}. ` : '')
+                + 'Tu viens de voter ? Le robot le verra à son prochain passage (toutes les 5 à 10 min).';
+}
+
+async function refreshBot(): Promise<void> {
+    try {
+        const r = await fetch(RUNS, { cache: 'no-store' });
+        if (!r.ok) return;
+        const run = (await r.json()).workflow_runs?.[0];
+        if (run) botRun = Date.parse(run.updated_at);
+    } catch {
+        /* info facultative */
+    }
+}
+
+function ago(ms: number): string {
+    const min = Math.floor((Date.now() - ms) / 60000);
+    if (min < 1) return 'à l’instant';
+    if (min < 60) return `il y a ${min} min`;
+    return `à ${new Date(ms).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
 }
 
 $('#topic').textContent = TOPIC;
@@ -93,5 +111,7 @@ $('#copy').addEventListener('click', () => {
 });
 
 void refresh();
+void refreshBot().then(render);
 window.setInterval(() => void refresh(), 60_000);
+window.setInterval(() => void refreshBot(), 120_000);
 window.setInterval(render, 1000);
