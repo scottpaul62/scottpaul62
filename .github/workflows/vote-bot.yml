@@ -2,7 +2,7 @@ name: Rappel votes SkySword
 
 on:
   schedule:
-    - cron: "*/5 * * * *"   # toutes les 5 min (GitHub peut décaler de quelques minutes)
+    - cron: "2-57/5 * * * *"   # toutes les 5 min, décalé des heures pile (moins de passages sautés par GitHub)
   workflow_dispatch:         # bouton « Run workflow » pour lancer à la main
   push:
     paths:
