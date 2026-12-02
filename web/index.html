@@ -13,16 +13,38 @@
     <div id="app">
         <header class="top">
             <h1>Votes SkySword</h1>
-            <p class="sub">Pseudo : <b id="pseudo">StevenO2LP</b></p>
+            <p class="sub">Pseudo : <b>StevenO2LP</b></p>
         </header>
         <main>
+            <a class="vote" href="https://skysword.fr/vote" target="_blank" rel="noopener">🗳️ Voter sur skysword.fr</a>
             <section id="sites"></section>
-            <section id="setup" class="card"></section>
-            <p class="help">
-                VOTER copie ton pseudo, ouvre le site et programme la prochaine alerte sur ton téléphone
-                (1 min de marge incluse). Captcha raté ? Touche « Raté ». Déjà voté ailleurs ? « Synchro » et recopie
-                le minuteur de la page de vote du serveur (ex. 01:06:47).
-            </p>
+            <p class="note" id="note">Chargement…</p>
+
+            <section class="card setup">
+                <h2>🔔 Recevoir les alertes (une seule fois)</h2>
+                <ol>
+                    <li>Installe l'appli gratuite <a class="link" target="_blank" rel="noopener"
+                        href="https://play.google.com/store/apps/details?id=io.heckel.ntfy">ntfy</a> (Play Store).</li>
+                    <li><a class="link" id="sublink">Abonne-toi à ton canal</a>, ou dans ntfy touche « + » et colle ce nom :
+                        <div class="topic"><code id="topic"></code><button class="btn" id="copy">Copier</button></div>
+                    </li>
+                    <li>C'est tout. Tu n'as plus rien à faire sur cette page.</li>
+                </ol>
+                <p class="small">Play Store bloqué ? <a class="link" id="weblink" target="_blank" rel="noopener">Ouvre ton canal
+                    dans Chrome</a>, touche « S'abonner » et autorise les notifications.</p>
+            </section>
+
+            <section class="card how">
+                <h2>Comment ça marche</h2>
+                <ul>
+                    <li>Toutes les 5 min, un robot lit <b>sur skysword.fr</b> le temps qu'il te reste pour chaque site
+                        (le même minuteur que sur la page de vote).</li>
+                    <li>Il programme une notification <b>pile à l'heure</b> où tu peux revoter.</li>
+                    <li>Tant que tu n'as pas voté, il te relance <b>toutes les 20 min</b>.</li>
+                    <li>Pas d'alerte entre <b>0h et 8h</b> : elles sont repoussées à 8h.</li>
+                    <li>Vote toujours via <b>skysword.fr/vote</b> : c'est là que ta récompense est validée.</li>
+                </ul>
+            </section>
         </main>
         <div id="toast" role="status" aria-live="polite"></div>
     </div>

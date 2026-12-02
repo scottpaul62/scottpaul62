@@ -61,6 +61,7 @@ h2 { font-family: 'Lilita One', Rubik, sans-serif; font-weight: 400; color: var(
 .info { color: var(--muted); font-size: 13px; min-height: 20px; margin-bottom: 12px; }
 .info.err { color: var(--red); }
 .vote {
+    margin-bottom: 14px;
     display: flex; align-items: center; justify-content: center;
     width: 100%; height: 58px; border-radius: 14px;
     background: linear-gradient(#f7cf4a, #d99a12);
@@ -99,3 +100,10 @@ input {
 }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+
+.site h2 { font-size: 20px; }
+.site .count { margin: 8px 0 0; }
+.note { color: var(--muted); font-size: 13px; text-align: center; margin: 0 0 16px; }
+.small { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+.how ul { margin: 10px 0 0; padding-left: 20px; list-style: disc; display: grid; gap: 8px; color: var(--ink); }
+.how b, .setup b { color: var(--gold); font-weight: 500; }
