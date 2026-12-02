@@ -1,0 +1,23 @@
+name: Rappel votes SkySword
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # toutes les 5 min (GitHub peut décaler de quelques minutes)
+  workflow_dispatch:         # bouton « Run workflow » pour lancer à la main
+  push:
+    paths:
+      - "bot/**"
+      - ".github/workflows/vote-bot.yml"
+
+concurrency:
+  group: vote-bot
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire les minuteurs SkySword et programmer les alertes
+        run: python3 bot/vote_bot.py
