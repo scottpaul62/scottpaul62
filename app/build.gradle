@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.steven.voterappel'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.steven.voterappel'
+        minSdk 26
+        // 33 : permet d'allumer l'écran avec un wake lock sur Android 14+ (sideload)
+        targetSdk 33
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        // Clé fixe commitée : les futures versions s'installeront par-dessus sans désinstaller
+        shared {
+            storeFile file('voterappel.keystore')
+            storePassword 'voterappel'
+            keyAlias 'voterappel'
+            keyPassword 'voterappel'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.shared }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint { abortOnError false }
+}
